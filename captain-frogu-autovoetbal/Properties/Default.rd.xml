@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Default.rd.xml - Runtime Directives for .NET Native.
+
+    Deze hub bouwt zonder .NET Native (UseDotNetNativeToolchain=false),
+    dus dit bestand is vooral aanwezig voor als dat ooit verandert.
+    Meer info: https://go.microsoft.com/fwlink/?LinkID=393965
+-->
+<Directives xmlns="http://schemas.microsoft.com/netfx/2013/01/metadata">
+  <Application>
+    <!--
+      An Assembly element with Name="*Application*" applies to all assemblies in
+      the application package. The asterisks are not wildcards.
+    -->
+    <Assembly Name="*Application*" Dynamic="Required All" />
+  </Application>
+</Directives>

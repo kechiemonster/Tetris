@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview - Captain Frogu Homebrew-hub</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, sans-serif;
+         background:#041a12; color:#f2fff5; }
+  .banner { background:#f4c542; color:#231a00; padding:12px 16px;
+            font-weight:700; text-align:center; font-size:15px; }
+  .tv { max-width:980px; margin:0 auto; padding:28px 20px 40px;
+        background:#07271d; min-height:100vh; }
+  h1 { font-size:34px; margin:0; }
+  .sub { color:#bfe8d2; margin:6px 0 24px; font-size:17px; }
+  .layout { display:flex; gap:22px; flex-wrap:wrap; }
+  nav { flex:0 0 240px; display:flex; flex-direction:column; gap:12px; }
+  nav button, .fav, .done { background:#0e4a37; color:#f2fff5; border:3px solid transparent;
+    border-radius:10px; padding:18px; font-size:19px; font-weight:600;
+    text-align:left; cursor:pointer; }
+  nav button:focus, nav button.actief { border-color:#7bd88f; outline:none; }
+  main { flex:1 1 320px; min-width:280px; }
+  section { display:none; }
+  section.actief { display:block; }
+  h2 { color:#7bd88f; font-size:28px; margin:0 0 14px; }
+  .kaart { background:#0e4a37; border-radius:10px; padding:18px; margin-bottom:12px; }
+  .kaart b { font-size:20px; display:block; }
+  .kaart span { color:#bfe8d2; }
+  .rij { display:flex; gap:10px; align-items:stretch; }
+  .rij .kaart { flex:1; }
+  .fav { flex:0 0 130px; font-size:16px; text-align:center; background:#123b2c;
+         margin-bottom:12px; }
+  .fav.aan { border-color:#7bd88f; }
+  .eerlijk { background:#123b2c; border-radius:10px; padding:16px; line-height:1.5; }
+  .voet { color:#bfe8d2; margin-top:28px; font-size:15px; }
+  .sticks { display:flex; gap:24px; margin:16px 0; }
+  .stickvak { width:120px; height:120px; background:#0e4a37; border-radius:8px;
+              position:relative; }
+  .stickvak::before, .stickvak::after { content:""; position:absolute; background:#2e7d5b; }
+  .stickvak::before { left:59px; top:0; width:2px; height:120px; }
+  .stickvak::after { top:59px; left:0; height:2px; width:120px; }
+  .stip { width:24px; height:24px; border-radius:50%; background:#7bd88f;
+          position:absolute; left:48px; top:48px; }
+  p { line-height:1.55; font-size:17px; }
+  .toevoeg { background:#123b2c; border-radius:10px; padding:16px; margin:16px 0; }
+  .toevoeg label { display:block; font-weight:600; margin:10px 0 6px; }
+  .toevoeg input { width:100%; padding:12px; font-size:17px; border-radius:8px;
+                   border:2px solid #2e7d5b; background:#07271d; color:#f2fff5; }
+  .toevoeg button { background:#7bd88f; color:#07271d; border:none; border-radius:10px;
+                    padding:14px 20px; font-size:17px; font-weight:700; cursor:pointer;
+                    margin:12px 8px 0 0; }
+  .toevoeg button.typeknop { background:#0e4a37; color:#f2fff5; }
+  .verwijder { background:#5a2323 !important; }
+  #toevoegMelding { color:#f4c542; min-height:24px; }
+</style>
+</head>
+<body>
+<div class="banner">PREVIEW - dit is alleen een ontwerpvoorbeeld op je telefoon, niet de Xbox-app zelf.</div>
+<div class="tv">
+  <h1>🐸 Captain Frogu Homebrew-hub</h1>
+  <p class="sub">Jouw tv-menu voor eigen homebrew op Xbox One Dev Mode</p>
+  <div class="layout">
+    <nav>
+      <button data-paneel="bibliotheek" class="actief">Mijn bibliotheek</button>
+      <button data-paneel="controller">Controller tester</button>
+      <button data-paneel="quest">Daily quest</button>
+      <button data-paneel="hulp">Installatie-hulp</button>
+    </nav>
+    <main>
+      <section id="bibliotheek" class="actief">
+        <h2>Mijn bibliotheek</h2>
+        <p style="color:#bfe8d2">Kies een item voor uitleg. Starten doe je via Dev Home, niet vanuit deze hub.</p>
+        <div class="rij"><div class="kaart"><b>Captain Frogu GBA-avontuur</b><span>Nog te maken - eigen GBA-stijl spel</span></div><button class="fav">Favoriet: uit</button></div>
+        <div class="rij"><div class="kaart"><b>Modbaar autovoetbal</b><span>Nog te maken - eigen arena's en regels</span></div><button class="fav">Favoriet: uit</button></div>
+        <div class="rij"><div class="kaart"><b>Eigen GBA-homebrew</b><span>Spelen via een emulator-app in Dev Home</span></div><button class="fav">Favoriet: uit</button></div>
+        <div class="rij"><div class="kaart"><b>Pokémon (eigen GBA-ROM)</b><span>GBA - eigen spel. Start via Dev Home &gt; emulator. ROM-bestand staat in de emulator, niet in de hub.</span></div><button class="fav">Favoriet: uit</button></div>
+        <h3 style="color:#7bd88f">Eigen homebrew</h3>
+        <div id="eigenLijst"><p style="color:#bfe8d2">Nog geen eigen homebrew toegevoegd.</p></div>
+        <div class="toevoeg">
+          <b style="font-size:20px">Homebrew toevoegen</b>
+          <p style="color:#bfe8d2">De hub bewaart alleen naam, type, notitie en favoriet. Het ROM-bestand zelf gaat in je emulator-app; starten via Dev Home, dan de emulator, dan je ROM.</p>
+          <label for="titelInvoer">Titel</label>
+          <input id="titelInvoer" maxlength="60" placeholder="Bijv. Mijn kikker-GBA-spel">
+          <label>Type</label>
+          <button type="button" class="typeknop" id="typeKnop">Type: GBA-homebrew</button>
+          <label for="notitieInvoer">Notitie (mag leeg blijven)</label>
+          <input id="notitieInvoer" maxlength="120" placeholder="Bijv. level 3 gehaald">
+          <br>
+          <button type="button" id="opslaanKnop">Opslaan</button>
+          <p id="toevoegMelding"></p>
+        </div>
+        <div class="eerlijk">Eerlijk gezegd: deze hub kan andere Dev Mode-apps of ROMs niet zelf starten en kan de Xbox-opslag niet scannen. Dat blokkeert de Xbox-sandbox. Spellen open je via Dev Home. In deze preview blijven toegevoegde items alleen op dit scherm staan; in de Xbox-app worden ze echt bewaard.</div>
+      </section>
+      <section id="controller">
+        <h2>Controller tester</h2>
+        <p>Op de Xbox zie je hier live welke knoppen, sticks en triggers je indrukt. In deze preview beweegt er niets; dit is alleen het ontwerp.</p>
+        <p>Knoppen: -<br>Linkerstick: 0.00, 0.00&nbsp;&nbsp;Rechterstick: 0.00, 0.00<br>LT: 0.00&nbsp;&nbsp;RT: 0.00</p>
+        <div class="sticks">
+          <div><div class="stickvak"><div class="stip"></div></div><p>Linkerstick</p></div>
+          <div><div class="stickvak"><div class="stip"></div></div><p>Rechterstick</p></div>
+        </div>
+        <p style="color:#bfe8d2">Beweegt een stick vanzelf terwijl je hem niet aanraakt, dan drift hij.</p>
+      </section>
+      <section id="quest">
+        <h2>Daily quest</h2>
+        <p id="questDatum" style="color:#bfe8d2"></p>
+        <div class="kaart"><b id="questTitel"></b><span id="questTekst"></span></div>
+        <p id="questSeed" style="color:#bfe8d2"></p>
+        <p>Dezelfde datum geeft dezelfde quest. Zo kunnen Dee en Jimmy precies dezelfde quest doen als jij.</p>
+        <button class="done" id="questKnop">Quest gedaan!</button>
+        <p id="questStatus" style="color:#7bd88f"></p>
+      </section>
+      <section id="hulp">
+        <h2>Installatie-hulp</h2>
+        <p>1. Zet in Dev Home de Device Portal aan en kies je eigen inloggegevens. Deel die met niemand.</p>
+        <p>2. Open op je iPhone, op je eigen thuis-wifi, het Device Portal-adres dat je Xbox toont. Controleer dat het IP-adres exact klopt.</p>
+        <p>3. Upload via 'My games and apps' het .appx-pakket plus alle bestanden uit de Dependencies-map.</p>
+        <p>4. Zet het app-type in Dev Home op 'Game' als een spel meer geheugen nodig heeft.</p>
+        <div class="eerlijk">Let op: in Dev Mode werken geen retail games en geen mods of hacks in retail games. Schakel je terug naar Retail Mode, haal dan het vinkje weg dat dev-apps verwijdert.</div>
+      </section>
+    </main>
+  </div>
+  <p class="voet">Op de Xbox: beweeg met D-pad of linkerstick - Kies met A - Spellen starten doe je via Dev Home</p>
+</div>
+<script>
+  var knoppen = document.querySelectorAll("nav button");
+  knoppen.forEach(function (knop) {
+    knop.addEventListener("click", function () {
+      knoppen.forEach(function (k) { k.classList.remove("actief"); });
+      knop.classList.add("actief");
+      document.querySelectorAll("section").forEach(function (s) { s.classList.remove("actief"); });
+      document.getElementById(knop.dataset.paneel).classList.add("actief");
+    });
+  });
+  document.querySelectorAll(".fav").forEach(function (knop) {
+    knop.addEventListener("click", function () {
+      var aan = knop.classList.toggle("aan");
+      knop.textContent = aan ? "Favoriet: aan" : "Favoriet: uit";
+    });
+  });
+  // Zelfde deterministische quest als in de Xbox-app.
+  var titels = ["Kikkerkoor","Grote sprong","Blad als boot","Vliegjes vangen","Regendans",
+    "Groene speurtocht","Plonsrecord","Sterrenkijker","Snelle pootjes","Verstoppertje",
+    "Kwaak-karaoke","Moerasmarathon","Leliespringen","Avondkwaak"];
+  var teksten = [
+    "Kwaak drie keer hardop mee met Captain Frogu en maak er een klein koortje van.",
+    "Spring tien keer zo hoog als je kunt, als een kikker die naar een lelie springt.",
+    "Teken een boot van een blad en bedenk waar Captain Frogu heen vaart.",
+    "Vang vandaag vijf denkbeeldige vliegjes: wijs ze aan en klap ze dicht.",
+    "Doe een vrolijke regendans van dertig seconden, ook als de zon schijnt.",
+    "Vind vijf groene dingen in huis en fotografeer of benoem ze allemaal.",
+    "Maak het mooiste plonsgeluid dat je kunt, drie pogingen, de beste telt.",
+    "Kijk vanavond naar de lucht en tel hoeveel sterren je kunt vinden.",
+    "Ren of loop een rondje door huis op kikkerpootjes, zo snel als veilig kan.",
+    "Verstop een klein groen voorwerp en laat iemand anders het zoeken.",
+    "Zing een liedje, maar vervang elk tweede woord door 'kwaak'.",
+    "Loop duizend stappen extra vandaag, verdeeld over de hele dag mag ook.",
+    "Spring van 'lelie' naar 'lelie': leg vijf kussens neer en spring eroverheen.",
+    "Stuur iemand een lieve avondgroet met een kikker erbij, voor het slapengaan."];
+  var nu = new Date();
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var sleutel = "" + nu.getFullYear() + pad(nu.getMonth() + 1) + pad(nu.getDate());
+  var seed = parseInt(sleutel, 10);
+  var gemengd = Number((BigInt(seed) * 1103515245n + 12345n) & 0x7fffffffn);
+  var index = gemengd % titels.length;
+  document.getElementById("questDatum").textContent =
+    "Datum: " + nu.toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  document.getElementById("questTitel").textContent = titels[index];
+  document.getElementById("questTekst").textContent = teksten[index];
+  document.getElementById("questSeed").textContent = "Seed: FROGU-" + sleutel;
+  // Eigen homebrew toevoegen (preview: alleen op dit scherm, Xbox-app bewaart echt).
+  var types = ["GBA-homebrew", "Xbox-homebrew", "Emulator"];
+  var typeIndex = 0;
+  document.getElementById("typeKnop").addEventListener("click", function () {
+    typeIndex = (typeIndex + 1) % types.length;
+    this.textContent = "Type: " + types[typeIndex];
+  });
+  document.getElementById("opslaanKnop").addEventListener("click", function () {
+    var titel = document.getElementById("titelInvoer").value.trim();
+    var notitie = document.getElementById("notitieInvoer").value.trim();
+    var melding = document.getElementById("toevoegMelding");
+    if (!titel) { melding.textContent = "Geef eerst een titel, dan kan ik het opslaan."; return; }
+    melding.textContent = "";
+    var lijst = document.getElementById("eigenLijst");
+    if (lijst.querySelector("p")) { lijst.innerHTML = ""; }
+    var rij = document.createElement("div"); rij.className = "rij";
+    var kaart = document.createElement("div"); kaart.className = "kaart";
+    var kop = document.createElement("b"); kop.textContent = titel;
+    var sub = document.createElement("span");
+    sub.textContent = types[typeIndex] + (notitie ? " - " + notitie : "");
+    kaart.appendChild(kop); kaart.appendChild(sub);
+    var fav = document.createElement("button"); fav.className = "fav"; fav.textContent = "Favoriet: uit";
+    fav.addEventListener("click", function () {
+      var aan = fav.classList.toggle("aan");
+      fav.textContent = aan ? "Favoriet: aan" : "Favoriet: uit";
+    });
+    var weg = document.createElement("button"); weg.className = "fav verwijder"; weg.textContent = "Verwijderen";
+    weg.addEventListener("click", function () { rij.remove(); });
+    rij.appendChild(kaart); rij.appendChild(fav); rij.appendChild(weg);
+    lijst.appendChild(rij);
+    document.getElementById("titelInvoer").value = "";
+    document.getElementById("notitieInvoer").value = "";
+  });
+  document.getElementById("questKnop").addEventListener("click", function () {
+    document.getElementById("questStatus").textContent = "Gedaan! Goed bezig, kikkerheld. (In de preview wordt dit niet bewaard.)";
+  });
+</script>
+</body>
+</html>

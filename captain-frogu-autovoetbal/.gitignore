@@ -1,0 +1,28 @@
+# Build-uitvoer
+bin/
+obj/
+AppPackages/
+TestResults/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Pakketten en certificaten: nooit committen
+*.appx
+*.appxbundle
+*.appxupload
+*.appxsym
+*.pfx
+*.cer
+packages/
+project.lock.json
+
+# Besturingssysteem
+.DS_Store
+Thumbs.db
+
+# Logo's: gegenereerd in de cloudbuild door tools/generate_assets.py,
+# niet in de repo (tekst-only push). Lokale PNG's mogen blijven staan.
+Assets/*.png

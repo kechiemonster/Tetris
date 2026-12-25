@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview - Captain Frogu Autovoetbal</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system, "Segoe UI", Roboto, sans-serif;
+         background:#041a12; color:#f2fff5; }
+  .banner { background:#f4c542; color:#231a00; padding:12px 16px;
+            font-weight:700; text-align:center; font-size:15px; }
+  .tv { max-width:980px; margin:0 auto; padding:22px 16px 36px; background:#07271d; }
+  .score { display:flex; justify-content:center; gap:36px; font-size:34px;
+           font-weight:800; margin-bottom:12px; }
+  .score .tijd { color:#7bd88f; }
+  svg { width:100%; height:auto; display:block; border-radius:8px; }
+  .boostrij { display:flex; align-items:center; gap:14px; margin-top:14px;
+              flex-wrap:wrap; }
+  .boostlabel { color:#7bd88f; font-weight:800; font-size:19px; }
+  .boostbalk { width:min(420px, 70vw); height:24px; background:#123b2c;
+               border:2px solid #2e7d5b; border-radius:4px; overflow:hidden; }
+  .boostvulling { width:50%; height:100%; background:#f4c542; }
+  .hint { color:#bfe8d2; font-size:15px; }
+  h2 { color:#7bd88f; margin:26px 0 10px; }
+  .mods { display:flex; flex-direction:column; gap:10px; max-width:560px; }
+  .mod { background:#0e4a37; border-radius:10px; padding:15px 18px; font-size:18px;
+         font-weight:600; }
+  .start { background:#7bd88f; color:#07271d; text-align:center; font-weight:800;
+           font-size:22px; }
+  p { line-height:1.55; font-size:16px; }
+  .seed { color:#bfe8d2; }
+</style>
+</head>
+<body>
+<div class="banner">PREVIEW - statische mock van het tv-scherm. Dit is geen speelbare browserversie; het echte spel draait op je Xbox in Dev Mode.</div>
+<div class="tv">
+  <div class="score"><span>JIJ 0 - 0 AI</span><span class="tijd">2:00</span></div>
+
+  <svg viewBox="0 0 1600 900" role="img" aria-label="Arena: groene goal links, roze AI-goal rechts, groene kikker-auto links en roze AI-auto rechts met bal in het midden">
+    <rect x="0" y="0" width="1600" height="900" fill="#0b3d2e"/>
+    <circle cx="800" cy="450" r="100" fill="none" stroke="#7bd88f" stroke-width="6"/>
+    <rect x="797" y="24" width="6" height="796" fill="#2e7d5b" opacity="0.6"/>
+    <rect x="0" y="820" width="1600" height="80" fill="#1b5e3b"/>
+    <rect x="0" y="814" width="1600" height="6" fill="#7bd88f"/>
+    <rect x="0" y="0" width="1600" height="24" fill="#123b2c"/>
+    <rect x="0" y="0" width="24" height="600" fill="#123b2c"/>
+    <rect x="1576" y="0" width="24" height="600" fill="#123b2c"/>
+    <!-- Jouw goal links -->
+    <rect x="16" y="600" width="70" height="220" fill="#7bd88f" opacity="0.18"/>
+    <rect x="16" y="586" width="84" height="14" fill="#7bd88f"/>
+    <rect x="16" y="586" width="14" height="234" fill="#7bd88f"/>
+    <text x="24" y="570" font-size="34" font-weight="bold" fill="#7bd88f">Jouw goal</text>
+    <!-- AI-goal rechts -->
+    <rect x="1514" y="600" width="70" height="220" fill="#f472b6" opacity="0.18"/>
+    <rect x="1500" y="586" width="84" height="14" fill="#f472b6"/>
+    <rect x="1570" y="586" width="14" height="234" fill="#f472b6"/>
+    <text x="1446" y="570" font-size="34" font-weight="bold" fill="#f9a8d4">AI-goal</text>
+    <!-- Boost-pads -->
+    <ellipse cx="280" cy="810" rx="32" ry="8" fill="#f4c542"/>
+    <ellipse cx="640" cy="810" rx="32" ry="8" fill="#f4c542"/>
+    <ellipse cx="960" cy="810" rx="32" ry="8" fill="#f4c542"/>
+    <ellipse cx="1320" cy="810" rx="32" ry="8" fill="#f4c542"/>
+    <!-- Bal -->
+    <circle cx="800" cy="784" r="36" fill="#f2fff5" stroke="#07271d" stroke-width="4"/>
+    <!-- AI-auto (start rechts, kijkt naar links) -->
+    <g transform="translate(1230,756) scale(-1,1)">
+      <polygon points="26,30 44,10 76,10 90,30" fill="#be185d"/>
+      <rect x="34" y="14" width="34" height="14" fill="#fce7f3"/>
+      <rect x="2" y="28" width="106" height="26" rx="10" fill="#ec4899"/>
+      <circle cx="27" cy="53" r="13" fill="#111827" stroke="#f9a8d4" stroke-width="3"/>
+      <circle cx="83" cy="53" r="13" fill="#111827" stroke="#f9a8d4" stroke-width="3"/>
+    </g>
+    <!-- Speler-auto (start links, kijkt naar rechts) -->
+    <g transform="translate(370,756)">
+      <polygon points="26,30 44,10 76,10 90,30" fill="#2e7d5b"/>
+      <rect x="34" y="14" width="34" height="14" fill="#d9f99d"/>
+      <circle cx="47" cy="7" r="7" fill="#f2fff5"/>
+      <circle cx="69" cy="7" r="7" fill="#f2fff5"/>
+      <circle cx="47" cy="7" r="3" fill="#07271d"/>
+      <circle cx="69" cy="7" r="3" fill="#07271d"/>
+      <rect x="2" y="28" width="106" height="26" rx="10" fill="#57b86e"/>
+      <circle cx="27" cy="53" r="13" fill="#111827" stroke="#7bd88f" stroke-width="3"/>
+      <circle cx="83" cy="53" r="13" fill="#111827" stroke="#7bd88f" stroke-width="3"/>
+    </g>
+  </svg>
+
+  <div class="boostrij">
+    <span class="boostlabel">BOOST</span>
+    <div class="boostbalk"><div class="boostvulling"></div></div>
+    <span class="hint">Rijden: stick/D-pad - A: springen - B/RB: boost - Menu: pauze - View: herstart</span>
+  </div>
+
+  <h2>Mods-menu (vóór de wedstrijd)</h2>
+  <p class="seed" id="seedTekst">Daily seed: -</p>
+  <div class="mods">
+    <div class="mod">Zwaartekracht: Normaal</div>
+    <div class="mod">Balgrootte: Normaal</div>
+    <div class="mod">Autosnelheid: Normaal</div>
+    <div class="mod">AI: Normaal</div>
+    <div class="mod">Wedstrijdlengte: 2 minuten</div>
+    <div class="mod start">START WEDSTRIJD</div>
+  </div>
+  <p>Zo ziet het er op tv ongeveer uit. Jij start links, scoort rechts in
+     de roze AI-goal en verdedigt je eigen groene goal links. De daily seed bepaalt de
+     boost-pad posities en de accentkleur, zodat Jasper, Dee en Jimmy op
+     dezelfde dag dezelfde variant spelen. Er is geen online leaderboard.</p>
+</div>
+<script>
+  var nu = new Date();
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var sleutel = "" + nu.getFullYear() + pad(nu.getMonth() + 1) + pad(nu.getDate());
+  var seed = parseInt(sleutel, 10);
+  var variant = Number((BigInt(seed) * 1103515245n + 12345n) & 0x7fffffffn) % 4;
+  var namen = ["Leliegroen", "Zonlicht", "Bessenroze", "Hemelblauw"];
+  document.getElementById("seedTekst").textContent =
+    "Daily seed: FROGU-" + sleutel + " - Arena: " + namen[variant] +
+    " - Boost-pads variant " + "ABCD"[variant];
+</script>
+</body>
+</html>

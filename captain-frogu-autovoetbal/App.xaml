@@ -1,0 +1,13 @@
+<Application
+    x:Class="CaptainFroguAutovoetbal.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    RequestedTheme="Dark">
+    <Application.Resources>
+        <SolidColorBrush x:Key="FroguBackgroundBrush" Color="#07271D" />
+        <SolidColorBrush x:Key="FroguPanelBrush" Color="#0E4A37" />
+        <SolidColorBrush x:Key="FroguAccentBrush" Color="#7BD88F" />
+        <SolidColorBrush x:Key="FroguTextBrush" Color="#F2FFF5" />
+        <SolidColorBrush x:Key="FroguMutedBrush" Color="#BFE8D2" />
+    </Application.Resources>
+</Application>
