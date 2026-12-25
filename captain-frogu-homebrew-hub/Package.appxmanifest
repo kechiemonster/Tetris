@@ -11,6 +11,10 @@
     Version="1.0.0.0"
     ProcessorArchitecture="x64" />
 
+  <mp:PhoneIdentity
+    PhoneProductId="00000000-0000-0000-0000-000000000000"
+    PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+
   <Properties>
     <DisplayName>Captain Frogu Homebrew-hub</DisplayName>
     <PublisherDisplayName>Captain Frogu</PublisherDisplayName>
