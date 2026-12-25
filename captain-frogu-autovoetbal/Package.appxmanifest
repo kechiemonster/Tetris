@@ -11,6 +11,10 @@
     Version="1.0.0.0"
     ProcessorArchitecture="x64" />
 
+  <mp:PhoneIdentity
+    PhoneProductId="6d41e5b7-8f7c-48ed-92e3-3b70417059a4"
+    PhonePublisherId="48eee3f3-1e35-4211-9d07-56bf7e2917de" />
+
   <Properties>
     <DisplayName>Captain Frogu Autovoetbal</DisplayName>
     <PublisherDisplayName>Captain Frogu</PublisherDisplayName>
