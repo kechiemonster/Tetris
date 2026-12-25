@@ -1,7 +1,6 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using Windows.UI.Xaml;
 
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
@@ -32,11 +31,3 @@ using Windows.UI.Xaml;
 // The following GUID is for the ID of the typelib if this project is exposed to COM
 [assembly: Guid("156ac08f-e1d5-4823-88af-204f71472e84")]
 
-// The ThemeInfo attribute tells the theme specific resource dictionaries to use.
-// It requires two parameters:
-// 1. Where theme specific resources are located
-// 2. Where generic resources are located
-[assembly: ThemeInfo(
-    ResourceDictionaryLocation.None,
-    ResourceDictionaryLocation.SourceAssembly
-)]
