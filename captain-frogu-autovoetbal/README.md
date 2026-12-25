@@ -110,3 +110,9 @@ retail games en geen mods of hacks in retail games.
 - Logo's (kikker + bal) zijn zelfgemaakt, geen copyrighted beeld. De
   PNG's staan niet in de GitHub-repo: `tools/generate_assets.py` genereert
   ze in de cloudbuild, vóór MSBuild draait.
+
+## Buildstand
+
+- Run #3 (commit 7981c9d): de homebrew-hub bouwde groen met artifact;
+  deze autovoetbal-job faalde in de bouwstap. Deze README-wijziging
+  triggert een nieuwe run om te controleren of dat eenmalig was.
