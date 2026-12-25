@@ -2,11 +2,11 @@
 <!-- TIJDELIJKE DIAGNOSE (verwijderen zodra de build groen is):
      de GitHub Actions-log is zonder admin-rechten niet leesbaar en de
      annotation toont alleen "exit code 1". Deze target draait vóór de
-     echte build een geneste build (zonder signing) en publiceert de
-     echte errorregels als ::error::-annotations. -->
+     echte build een geneste build (zonder signing) en schrijft de
+     echte errorregels naar de job summary. -->
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Target Name="CaptainFroguDiagnoseBuild"
-          BeforeTargets="BeforeBuild"
+          BeforeTargets="PrepareForBuild"
           Condition="'$(CaptainFroguDiagInner)' != 'true' And '$(GenerateAppxPackageOnBuild)' == 'true'">
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\diag-build.ps1&quot;"
           WorkingDirectory="$(MSBuildProjectDirectory)" />
