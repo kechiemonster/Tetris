@@ -93,11 +93,13 @@
     <VisualStudioVersion>14.0</VisualStudioVersion>
   </PropertyGroup>
   <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
+  <!-- TIJDELIJKE DIAGNOSE (verwijderen zodra de build groen is):
+       geneste build die errorregels naar de job summary schrijft,
+       omdat de Actions-log zonder admin-rechten niet leesbaar is. -->
+  <Target Name="CaptainFroguDiagnoseBuild"
+          BeforeTargets="CoreCompile"
+          Condition="'$(CaptainFroguDiagInner)' != 'true' And '$(GenerateAppxPackageOnBuild)' == 'true'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\diag-build.ps1&quot;"
+          WorkingDirectory="$(MSBuildProjectDirectory)" />
   </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
 </Project>

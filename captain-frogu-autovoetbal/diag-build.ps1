@@ -3,6 +3,9 @@
 # ::error::-annotations, omdat de volledige Actions-log zonder
 # admin-rechten niet leesbaar is.
 $ErrorActionPreference = 'Continue'
+if ($env:GITHUB_STEP_SUMMARY) {
+    Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value "Diagnose-script gestart in $PWD"
+}
 cmd /c "msbuild CaptainFroguAutovoetbal.csproj /p:Configuration=Release /p:Platform=x64 /p:GenerateAppxPackageOnBuild=true /p:AppxBundle=Never /p:UapAppxPackageBuildMode=SideloadOnly /p:AppxPackageSigningEnabled=false /p:CaptainFroguDiagInner=true > diag-build.log 2>&1"
 $code = $LASTEXITCODE
 $lines = @(Get-Content diag-build.log)
