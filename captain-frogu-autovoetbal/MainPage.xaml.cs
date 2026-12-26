@@ -335,7 +335,7 @@ namespace CaptainFroguAutovoetbal
             ClearKeys();
             ResetPositions();
             StartCountdown();
-            RootGrid.Focus(FocusState.Programmatic);
+            this.Focus(FocusState.Programmatic);
             Render();
             UpdateHud();
         }
@@ -407,7 +407,7 @@ namespace CaptainFroguAutovoetbal
             _state = _stateBeforePause;
             ClearKeys();
             _stopwatch.Restart();
-            RootGrid.Focus(FocusState.Programmatic);
+            this.Focus(FocusState.Programmatic);
         }
 
         private void ToMods_Click(object sender, RoutedEventArgs e)
