@@ -113,6 +113,8 @@ retail games en geen mods of hacks in retail games.
 
 ## Buildstand
 
-- Run #3 (commit 7981c9d): de homebrew-hub bouwde groen met artifact;
-  deze autovoetbal-job faalde in de bouwstap. Deze README-wijziging
-  triggert een nieuwe run om te controleren of dat eenmalig was.
+- Run #3 (commit 7981c9d): de homebrew-hub bouwde groen, autovoetbal
+  faalde. Oorzaak: `IsTabStop` op een Grid en `RootGrid.Focus(...)`
+  bestaan niet in klassiek UWP (beide zijn Control-leden).
+- Run #10 (commit b24ba51): beide jobs groen, artifacts
+  `captain-frogu-homebrew-hub-x64` en `captain-frogu-autovoetbal-x64`.
