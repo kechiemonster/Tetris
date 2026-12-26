@@ -7,7 +7,7 @@
     KeyDown="Page_KeyDown"
     KeyUp="Page_KeyUp">
 
-    <Grid x:Name="RootGrid" Margin="48,28,48,28" IsTabStop="True"
+    <Grid x:Name="RootGrid" Margin="48,28,48,28"
           XYFocusKeyboardNavigation="Enabled">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
