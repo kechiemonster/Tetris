@@ -97,8 +97,8 @@
        geneste build die errorregels naar de job summary schrijft,
        omdat de Actions-log zonder admin-rechten niet leesbaar is. -->
   <Target Name="CaptainFroguDiagnoseBuild"
-          BeforeTargets="CoreCompile"
-          Condition="'$(CaptainFroguDiagInner)' != 'true' And '$(GenerateAppxPackageOnBuild)' == 'true'">
+          BeforeTargets="Restore;PrepareForBuild"
+          Condition="'$(CaptainFroguDiagInner)' != 'true'">
     <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\diag-build.ps1&quot;"
           WorkingDirectory="$(MSBuildProjectDirectory)" />
   </Target>
