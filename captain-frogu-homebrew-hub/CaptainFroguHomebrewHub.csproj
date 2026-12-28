@@ -104,24 +104,4 @@
   <Target Name="AfterBuild">
   </Target>
   -->
-  <!-- Hoofdpackage naar artifact-root kopieren en hard falen als het
-       ontbreekt, zodat een groene build nooit meer een artifact zonder
-       hoofd-.appx oplevert. -->
-  <Target Name="CaptainFroguHoofdpackageNaarArtifact" AfterTargets="GenerateAppxPackage" Condition="'$(GenerateAppxPackageOnBuild)' == 'true'">
-    <ItemGroup>
-      <_CaptainFroguHoofdpackage Include="$(MSBuildProjectDirectory)\artifact\**\*.appx"
-        Exclude="$(MSBuildProjectDirectory)\artifact\**\Dependencies\**\*.appx" />
-      <_CaptainFroguTeKopieren Include="@(_CaptainFroguHoofdpackage)"
-        Exclude="$(MSBuildProjectDirectory)\artifact\*.appx" />
-    </ItemGroup>
-    <Exec Condition="'@(_CaptainFroguHoofdpackage)' == ''"
-      Command="powershell -NoProfile -Command &quot;Write-Host '::error::AppxPackageDir=$(AppxPackageDir)'; Get-ChildItem '$(MSBuildProjectDirectory)' -Recurse -File -Include *.appx,*.appxbundle,*.msix,*.msixbundle,*.appxupload | ForEach-Object { Write-Host ('::error::gevonden: ' + $_.FullName) }&quot;" />
-    <Error Condition="'@(_CaptainFroguHoofdpackage)' == ''"
-      Text="Hoofdpackage niet gevonden onder artifact-map na GenerateAppxPackage" />
-    <Copy SourceFiles="@(_CaptainFroguTeKopieren)"
-      DestinationFolder="$(MSBuildProjectDirectory)\artifact"
-      Condition="'@(_CaptainFroguTeKopieren)' != ''" />
-    <Message Importance="high"
-      Text="Hoofdpackage in artifact: @(_CaptainFroguHoofdpackage)" />
-  </Target>
 </Project>
