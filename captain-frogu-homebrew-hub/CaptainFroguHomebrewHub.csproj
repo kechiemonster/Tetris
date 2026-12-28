@@ -20,10 +20,6 @@
     <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
     <AppxPackageSigningEnabled>true</AppxPackageSigningEnabled>
     <GenerateAppxPackageOnBuild>false</GenerateAppxPackageOnBuild>
-    <!-- Package direct in de artifact-map bouwen: de workflow uploadt
-         artifact/**, zo kan het hoofd-.appx niet meer ontbreken terwijl
-         alleen cer + Dependencies in het artifact belanden. -->
-    <AppxPackageDir>$(MSBuildProjectDirectory)\artifact\</AppxPackageDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
     <DebugSymbols>true</DebugSymbols>
@@ -104,4 +100,19 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <!-- Hoofdpackage vanuit de hele projectmap naar artifact kopieren.
+       De workflow verzamelde alleen cer + Dependencies en bleef groen;
+       dit target zorgt dat het hoofd-.appx echt in het artifact komt. -->
+  <Target Name="CaptainFroguHoofdpackageNaarArtifact" AfterTargets="GenerateAppxPackage" Condition="'$(GenerateAppxPackageOnBuild)' == 'true'">
+    <ItemGroup>
+      <_CaptainFroguHoofdpackage Include="$(MSBuildProjectDirectory)\**\*.appx"
+        Exclude="$(MSBuildProjectDirectory)\**\Dependencies\**\*.appx;$(MSBuildProjectDirectory)\artifact\**\*.appx" />
+    </ItemGroup>
+    <MakeDir Directories="$(MSBuildProjectDirectory)\artifact" />
+    <Copy SourceFiles="@(_CaptainFroguHoofdpackage)"
+      DestinationFolder="$(MSBuildProjectDirectory)\artifact"
+      Condition="'@(_CaptainFroguHoofdpackage)' != ''" />
+    <Message Importance="high"
+      Text="CaptainFrogu hoofdpackage gevonden: @(_CaptainFroguHoofdpackage)" />
+  </Target>
 </Project>
