@@ -96,7 +96,7 @@
   <!-- Hoofdpackage vanuit de hele projectmap naar artifact kopieren.
        De workflow verzamelde alleen cer + Dependencies en bleef groen;
        dit target zorgt dat het hoofd-.appx echt in het artifact komt. -->
-  <Target Name="CaptainFroguHoofdpackageNaarArtifact" AfterTargets="GenerateAppxPackage" Condition="'$(GenerateAppxPackageOnBuild)' == 'true'">
+  <Target Name="CaptainFroguHoofdpackageNaarArtifact" AfterTargets="Build" Condition="'$(GenerateAppxPackageOnBuild)' == 'true'">
     <ItemGroup>
       <_CaptainFroguHoofdpackage Include="$(MSBuildProjectDirectory)\**\*.appx;$(MSBuildProjectDirectory)\**\*.appxbundle;$(MSBuildProjectDirectory)\**\*.msix;$(MSBuildProjectDirectory)\**\*.msixbundle"
         Exclude="$(MSBuildProjectDirectory)\**\Dependencies\**\*.appx;$(MSBuildProjectDirectory)\artifact\**\*.appx;$(MSBuildProjectDirectory)\artifact\**\*.appxbundle;$(MSBuildProjectDirectory)\artifact\**\*.msix;$(MSBuildProjectDirectory)\artifact\**\*.msixbundle" />
