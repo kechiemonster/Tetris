@@ -105,13 +105,14 @@
        dit target zorgt dat het hoofd-.appx echt in het artifact komt. -->
   <Target Name="CaptainFroguHoofdpackageNaarArtifact" AfterTargets="GenerateAppxPackage" Condition="'$(GenerateAppxPackageOnBuild)' == 'true'">
     <ItemGroup>
-      <_CaptainFroguHoofdpackage Include="$(MSBuildProjectDirectory)\**\*.appx"
-        Exclude="$(MSBuildProjectDirectory)\**\Dependencies\**\*.appx;$(MSBuildProjectDirectory)\artifact\**\*.appx" />
+      <_CaptainFroguHoofdpackage Include="$(MSBuildProjectDirectory)\**\*.appx;$(MSBuildProjectDirectory)\**\*.appxbundle;$(MSBuildProjectDirectory)\**\*.msix;$(MSBuildProjectDirectory)\**\*.msixbundle"
+        Exclude="$(MSBuildProjectDirectory)\**\Dependencies\**\*.appx;$(MSBuildProjectDirectory)\artifact\**\*.appx;$(MSBuildProjectDirectory)\artifact\**\*.appxbundle;$(MSBuildProjectDirectory)\artifact\**\*.msix;$(MSBuildProjectDirectory)\artifact\**\*.msixbundle" />
     </ItemGroup>
     <MakeDir Directories="$(MSBuildProjectDirectory)\artifact" />
     <Copy SourceFiles="@(_CaptainFroguHoofdpackage)"
       DestinationFolder="$(MSBuildProjectDirectory)\artifact"
       Condition="'@(_CaptainFroguHoofdpackage)' != ''" />
+    <Exec Command="powershell -NoProfile -Command &quot;Get-ChildItem '$(MSBuildProjectDirectory)' -Recurse -File | Where-Object { $_.FullName -match 'AppPackages|artifact' } | ForEach-Object { $_.FullName + ' (' + $_.Length + ' bytes)' } | Set-Content '$(MSBuildProjectDirectory)\artifact\diagnose.txt'&quot;" />
     <Message Importance="high"
       Text="CaptainFrogu hoofdpackage gevonden: @(_CaptainFroguHoofdpackage)" />
   </Target>
