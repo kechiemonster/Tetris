@@ -112,6 +112,8 @@
       <_CaptainFroguHoofdpackage Include="$(MSBuildProjectDirectory)\artifact\**\*.appx"
         Exclude="$(MSBuildProjectDirectory)\artifact\**\Dependencies\**\*.appx;$(MSBuildProjectDirectory)\artifact\*.appx" />
     </ItemGroup>
+    <Exec Condition="'@(_CaptainFroguHoofdpackage)' == ''"
+      Command="powershell -NoProfile -Command &quot;Write-Host '::error::AppxPackageDir=$(AppxPackageDir)'; Get-ChildItem '$(MSBuildProjectDirectory)' -Recurse -File -Include *.appx,*.appxbundle,*.msix,*.msixbundle,*.appxupload | ForEach-Object { Write-Host ('::error::gevonden: ' + $_.FullName) }&quot;" />
     <Error Condition="'@(_CaptainFroguHoofdpackage)' == ''"
       Text="Hoofdpackage niet gevonden onder artifact-map na GenerateAppxPackage" />
     <Copy SourceFiles="@(_CaptainFroguHoofdpackage)"
