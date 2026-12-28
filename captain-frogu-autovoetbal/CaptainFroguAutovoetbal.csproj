@@ -101,11 +101,12 @@
       <_CaptainFroguHoofdpackage Include="$(MSBuildProjectDirectory)\**\*.appx;$(MSBuildProjectDirectory)\**\*.appxbundle;$(MSBuildProjectDirectory)\**\*.msix;$(MSBuildProjectDirectory)\**\*.msixbundle"
         Exclude="$(MSBuildProjectDirectory)\**\Dependencies\**\*.appx;$(MSBuildProjectDirectory)\artifact\**\*.appx;$(MSBuildProjectDirectory)\artifact\**\*.appxbundle;$(MSBuildProjectDirectory)\artifact\**\*.msix;$(MSBuildProjectDirectory)\artifact\**\*.msixbundle" />
     </ItemGroup>
+    <Error Condition="'@(_CaptainFroguHoofdpackage)' == ''"
+      Text="Hoofdpackage niet gevonden in projectmap na Build" />
     <MakeDir Directories="$(MSBuildProjectDirectory)\artifact" />
     <Copy SourceFiles="@(_CaptainFroguHoofdpackage)"
       DestinationFolder="$(MSBuildProjectDirectory)\artifact"
       Condition="'@(_CaptainFroguHoofdpackage)' != ''" />
-    <Exec Command="powershell -NoProfile -Command &quot;Get-ChildItem '$(MSBuildProjectDirectory)' -Recurse -File | Where-Object { $_.FullName -match 'AppPackages|artifact' } | ForEach-Object { $_.FullName + ' (' + $_.Length + ' bytes)' } | Set-Content '$(MSBuildProjectDirectory)\artifact\diagnose.txt'&quot;" />
     <Message Importance="high"
       Text="CaptainFrogu hoofdpackage gevonden: @(_CaptainFroguHoofdpackage)" />
   </Target>
