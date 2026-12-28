@@ -20,6 +20,10 @@
     <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
     <AppxPackageSigningEnabled>true</AppxPackageSigningEnabled>
     <GenerateAppxPackageOnBuild>false</GenerateAppxPackageOnBuild>
+    <!-- Package direct in de artifact-map bouwen: de workflow uploadt
+         artifact/**, zo kan het hoofd-.appx niet meer ontbreken terwijl
+         alleen cer + Dependencies in het artifact belanden. -->
+    <AppxPackageDir>$(MSBuildProjectDirectory)\artifact\</AppxPackageDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
     <DebugSymbols>true</DebugSymbols>
@@ -93,4 +97,19 @@
     <VisualStudioVersion>14.0</VisualStudioVersion>
   </PropertyGroup>
   <Import Project="$(MSBuildExtensionsPath)\Microsoft\WindowsXaml\v$(VisualStudioVersion)\Microsoft.Windows.UI.Xaml.CSharp.targets" />
+  <!-- Hoofdpackage naar artifact-root kopieren en hard falen als het
+       ontbreekt, zodat een groene build nooit meer een artifact zonder
+       hoofd-.appx oplevert. -->
+  <Target Name="CaptainFroguHoofdpackageNaarArtifact" AfterTargets="GenerateAppxPackage" Condition="'$(GenerateAppxPackageOnBuild)' == 'true'">
+    <ItemGroup>
+      <_CaptainFroguHoofdpackage Include="$(MSBuildProjectDirectory)\artifact\**\*.appx"
+        Exclude="$(MSBuildProjectDirectory)\artifact\**\Dependencies\**\*.appx;$(MSBuildProjectDirectory)\artifact\*.appx" />
+    </ItemGroup>
+    <Error Condition="'@(_CaptainFroguHoofdpackage)' == ''"
+      Text="Hoofdpackage niet gevonden onder artifact-map na GenerateAppxPackage" />
+    <Copy SourceFiles="@(_CaptainFroguHoofdpackage)"
+      DestinationFolder="$(MSBuildProjectDirectory)\artifact" />
+    <Message Importance="high"
+      Text="Hoofdpackage in artifact: @(_CaptainFroguHoofdpackage)" />
+  </Target>
 </Project>
