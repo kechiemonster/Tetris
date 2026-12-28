@@ -8,7 +8,7 @@
   <Identity
     Name="CaptainFrogu.HomebrewHub"
     Publisher="CN=CaptainFrogu"
-    Version="1.0.0.0"
+    Version="2.0.0.0"
     ProcessorArchitecture="x64" />
 
   <mp:PhoneIdentity
@@ -16,7 +16,7 @@
     PhonePublisherId="48eee3f3-1e35-4211-9d07-56bf7e2917de" />
 
   <Properties>
-    <DisplayName>Captain Frogu Homebrew-hub</DisplayName>
+    <DisplayName>Captain Frogu Xbox Wereld</DisplayName>
     <PublisherDisplayName>Captain Frogu</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -34,10 +34,10 @@
       Executable="$targetnametoken$.exe"
       EntryPoint="CaptainFroguHomebrewHub.App">
       <uap:VisualElements
-        DisplayName="Captain Frogu Homebrew-hub"
+        DisplayName="Captain Frogu Xbox Wereld"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png"
-        Description="Tv-menu voor eigen homebrew op Xbox One Dev Mode"
+        Description="Tv-park met bibliotheek, downloads, minigames en quests voor Xbox One Dev Mode"
         BackgroundColor="#0B3D2E">
         <uap:DefaultTile
           Wide310x150Logo="Assets\Wide310x150Logo.png"

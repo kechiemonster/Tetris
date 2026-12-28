@@ -15,10 +15,10 @@
 
         <!-- Kop -->
         <StackPanel Grid.Row="0" Margin="0,0,0,28">
-            <TextBlock Text="Captain Frogu Homebrew-hub"
+            <TextBlock Text="Captain Frogu Xbox Wereld"
                        FontSize="48" FontWeight="Bold"
                        Foreground="{StaticResource FroguTextBrush}" />
-            <TextBlock Text="Jouw tv-menu voor eigen homebrew op Xbox One Dev Mode"
+            <TextBlock Text="Jouw tv-park op Xbox One Dev Mode - versie 2.0"
                        FontSize="22" Margin="0,6,0,0"
                        Foreground="{StaticResource FroguMutedBrush}" />
         </StackPanel>
@@ -26,56 +26,137 @@
         <!-- Inhoud: links de tegels, rechts het gekozen paneel -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="360" />
+                <ColumnDefinition Width="340" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
             <StackPanel Grid.Column="0" Margin="0,0,36,0">
+                <Button x:Name="NavHomeButton" Content="Parkpoort"
+                        Click="NavHome_Click"
+                        Height="62" Margin="0,0,0,12" Padding="24,0"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                        FontSize="26" FontWeight="SemiBold"
+                        Background="{StaticResource FroguPanelBrush}"
+                        Foreground="{StaticResource FroguTextBrush}" />
                 <Button x:Name="NavLibraryButton" Content="Mijn bibliotheek"
                         Click="NavLibrary_Click"
-                        Height="84" Margin="0,0,0,18" Padding="24,0"
+                        Height="62" Margin="0,0,0,12" Padding="24,0"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                        FontSize="28" FontWeight="SemiBold"
+                        FontSize="26" FontWeight="SemiBold"
+                        Background="{StaticResource FroguPanelBrush}"
+                        Foreground="{StaticResource FroguTextBrush}" />
+                <Button x:Name="NavDownloadsButton" Content="Download-bibliotheek"
+                        Click="NavDownloads_Click"
+                        Height="62" Margin="0,0,0,12" Padding="24,0"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                        FontSize="26" FontWeight="SemiBold"
+                        Background="{StaticResource FroguPanelBrush}"
+                        Foreground="{StaticResource FroguTextBrush}" />
+                <Button x:Name="NavGamesButton" Content="Minigames"
+                        Click="NavGames_Click"
+                        Height="62" Margin="0,0,0,12" Padding="24,0"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                        FontSize="26" FontWeight="SemiBold"
+                        Background="{StaticResource FroguPanelBrush}"
+                        Foreground="{StaticResource FroguTextBrush}" />
+                <Button x:Name="NavQuestButton" Content="Daily quest + stamps"
+                        Click="NavQuest_Click"
+                        Height="62" Margin="0,0,0,12" Padding="24,0"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                        FontSize="26" FontWeight="SemiBold"
+                        Background="{StaticResource FroguPanelBrush}"
+                        Foreground="{StaticResource FroguTextBrush}" />
+                <Button x:Name="NavFootballButton" Content="Autovoetbal"
+                        Click="NavFootball_Click"
+                        Height="62" Margin="0,0,0,12" Padding="24,0"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                        FontSize="26" FontWeight="SemiBold"
                         Background="{StaticResource FroguPanelBrush}"
                         Foreground="{StaticResource FroguTextBrush}" />
                 <Button x:Name="NavControllerButton" Content="Controller tester"
                         Click="NavController_Click"
-                        Height="84" Margin="0,0,0,18" Padding="24,0"
+                        Height="62" Margin="0,0,0,12" Padding="24,0"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                        FontSize="28" FontWeight="SemiBold"
-                        Background="{StaticResource FroguPanelBrush}"
-                        Foreground="{StaticResource FroguTextBrush}" />
-                <Button x:Name="NavQuestButton" Content="Daily quest"
-                        Click="NavQuest_Click"
-                        Height="84" Margin="0,0,0,18" Padding="24,0"
-                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                        FontSize="28" FontWeight="SemiBold"
+                        FontSize="26" FontWeight="SemiBold"
                         Background="{StaticResource FroguPanelBrush}"
                         Foreground="{StaticResource FroguTextBrush}" />
                 <Button x:Name="NavHelpButton" Content="Installatie-hulp"
                         Click="NavHelp_Click"
-                        Height="84" Padding="24,0"
+                        Height="62" Padding="24,0"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                        FontSize="28" FontWeight="SemiBold"
+                        FontSize="26" FontWeight="SemiBold"
                         Background="{StaticResource FroguPanelBrush}"
                         Foreground="{StaticResource FroguTextBrush}" />
             </StackPanel>
 
             <Grid Grid.Column="1">
 
-                <!-- Welkom / start -->
+                <!-- Parkpoort -->
                 <StackPanel x:Name="HomePanel">
-                    <TextBlock Text="Welkom, Jasper!"
+                    <TextBlock Text="Welkom in het park, Jasper!"
                                FontSize="40" FontWeight="Bold"
                                Foreground="{StaticResource FroguAccentBrush}" />
-                    <TextBlock Margin="0,18,0,0" FontSize="26" TextWrapping="Wrap"
+                    <TextBlock Margin="0,12,0,20" FontSize="24" TextWrapping="Wrap"
                                Foreground="{StaticResource FroguTextBrush}"
-                               Text="Kies links een onderdeel met je controller. Hier vind je je homebrew-overzicht, een controller-tester, de daily quest en hulp bij installeren via je telefoon." />
-                    <Border Margin="0,28,0,0" Padding="24"
+                               Text="Kies een attractie met je controller. Links staat het hele park; hieronder de grote tegels." />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Button Grid.Row="0" Grid.Column="0" Click="NavLibrary_Click"
+                                Height="110" Margin="0,0,14,14" Padding="22,0"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                FontSize="28" FontWeight="SemiBold"
+                                Background="{StaticResource FroguPanelBrush}"
+                                Foreground="{StaticResource FroguTextBrush}"
+                                Content="Mijn bibliotheek" />
+                        <Button Grid.Row="0" Grid.Column="1" Click="NavDownloads_Click"
+                                Height="110" Margin="0,0,0,14" Padding="22,0"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                FontSize="28" FontWeight="SemiBold"
+                                Background="{StaticResource FroguPanelBrush}"
+                                Foreground="{StaticResource FroguTextBrush}"
+                                Content="Download-bibliotheek" />
+                        <Button Grid.Row="1" Grid.Column="0" Click="NavGames_Click"
+                                Height="110" Margin="0,0,14,14" Padding="22,0"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                FontSize="28" FontWeight="SemiBold"
+                                Background="{StaticResource FroguPanelBrush}"
+                                Foreground="{StaticResource FroguTextBrush}"
+                                Content="Minigames" />
+                        <Button Grid.Row="1" Grid.Column="1" Click="NavQuest_Click"
+                                Height="110" Margin="0,0,0,14" Padding="22,0"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                FontSize="28" FontWeight="SemiBold"
+                                Background="{StaticResource FroguPanelBrush}"
+                                Foreground="{StaticResource FroguTextBrush}"
+                                Content="Daily quest + stamps" />
+                        <Button Grid.Row="2" Grid.Column="0" Click="NavFootball_Click"
+                                Height="110" Margin="0,0,14,0" Padding="22,0"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                FontSize="28" FontWeight="SemiBold"
+                                Background="{StaticResource FroguPanelBrush}"
+                                Foreground="{StaticResource FroguTextBrush}"
+                                Content="Autovoetbal" />
+                        <Button Grid.Row="2" Grid.Column="1" Click="NavController_Click"
+                                Height="110" Padding="22,0"
+                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                FontSize="28" FontWeight="SemiBold"
+                                Background="{StaticResource FroguPanelBrush}"
+                                Foreground="{StaticResource FroguTextBrush}"
+                                Content="Controller tester" />
+                    </Grid>
+                    <Border Margin="0,20,0,0" Padding="20"
                             Background="{StaticResource FroguPanelBrush}">
-                        <TextBlock FontSize="24" TextWrapping="Wrap"
+                        <TextBlock FontSize="22" TextWrapping="Wrap"
                                    Foreground="{StaticResource FroguTextBrush}"
-                                   Text="Eerlijk gezegd: deze hub kan andere Dev Mode-apps of ROMs niet zelf starten en kan de Xbox-opslag niet scannen. Dat blokkeert de Xbox-sandbox. Spellen open je via Dev Home; deze hub is je overzicht en gereedschap ernaast." />
+                                   Text="Eerlijk gezegd: dit park kan andere Dev Mode-apps of ROMs niet zelf starten en kan de Xbox-opslag niet scannen. Dat blokkeert de Xbox-sandbox. Spellen open je via Dev Home; het park is je overzicht, catalogus en speelplek ernaast." />
                     </Border>
                 </StackPanel>
 
@@ -354,10 +435,134 @@
                             FontSize="26" FontWeight="SemiBold"
                             Background="{StaticResource FroguPanelBrush}"
                             Foreground="{StaticResource FroguTextBrush}" />
+                    <TextBlock x:Name="QuestStampsText"
+                               Margin="0,18,0,0" FontSize="26" TextWrapping="Wrap"
+                               Foreground="{StaticResource FroguAccentBrush}"
+                               Text="Stamps: nog geen" />
                     <TextBlock x:Name="QuestStatusText"
                                Margin="0,14,0,0" FontSize="24"
                                Foreground="{StaticResource FroguAccentBrush}"
                                Text="" />
+                </StackPanel>
+
+                <!-- Download-bibliotheek -->
+                <ScrollViewer x:Name="DownloadsPanel" Visibility="Collapsed"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="0,0,18,0">
+                    <TextBlock Text="Download-bibliotheek"
+                               FontSize="40" FontWeight="Bold"
+                               Foreground="{StaticResource FroguAccentBrush}" />
+                    <Border Margin="0,14,0,20" Padding="20" Background="#123B2C">
+                        <TextBlock FontSize="23" TextWrapping="Wrap"
+                                   Foreground="{StaticResource FroguTextBrush}"
+                                   Text="Eerlijk: het park kan zelf niks downloaden of installeren. Jij downloadt op je iPhone vanaf de officiele bron hieronder en installeert via Device Portal (My games and apps, eerst het hoofdpackage, dan alle x64 Dependencies). Alleen legitieme homebrew, emulators en tools met duidelijke licentie; geen ROMs of BIOS-bestanden." />
+                    </Border>
+                    <StackPanel x:Name="DownloadsList" />
+                </StackPanel>
+                </ScrollViewer>
+
+                <!-- Minigames -->
+                <ScrollViewer x:Name="GamesPanel" Visibility="Collapsed"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="0,0,18,0">
+                    <TextBlock Text="Minigames"
+                               FontSize="40" FontWeight="Bold"
+                               Foreground="{StaticResource FroguAccentBrush}" />
+                    <TextBlock Margin="0,10,0,18" FontSize="22" TextWrapping="Wrap"
+                               Foreground="{StaticResource FroguMutedBrush}"
+                               Text="Drie kleine spellen in het park zelf. Kies met A, beweeg met D-pad of stick. Records worden op deze Xbox bewaard." />
+
+                    <TextBlock Text="1. Kikker-reactiespel" FontSize="30" FontWeight="Bold"
+                               Foreground="{StaticResource FroguTextBrush}" />
+                    <TextBlock x:Name="ReactionStatusText" Margin="0,8,0,12" FontSize="24" TextWrapping="Wrap"
+                               Foreground="{StaticResource FroguTextBrush}"
+                               Text="Druk op Start en wacht tot er KWA AK NU staat. Druk dan zo snel mogelijk op de knop." />
+                    <Button x:Name="ReactionButton" Content="Start reactiespel"
+                            Click="ReactionButton_Click"
+                            Height="76" Padding="32,0" HorizontalAlignment="Left"
+                            FontSize="26" FontWeight="SemiBold"
+                            Background="{StaticResource FroguAccentBrush}"
+                            Foreground="#07271D" />
+                    <TextBlock x:Name="ReactionBestText" Margin="0,10,0,26" FontSize="22"
+                               Foreground="{StaticResource FroguMutedBrush}" Text="Record: nog geen" />
+
+                    <TextBlock Text="2. Lelieblad-springen" FontSize="30" FontWeight="Bold"
+                               Foreground="{StaticResource FroguTextBrush}" />
+                    <TextBlock x:Name="LilyStatusText" Margin="0,8,0,12" FontSize="24" TextWrapping="Wrap"
+                               Foreground="{StaticResource FroguTextBrush}"
+                               Text="Het licht loopt over de leliebladen. Spring als het gouden blad oplicht." />
+                    <Canvas x:Name="LilyCanvas" Width="780" Height="170" Background="#0E4A37"
+                            HorizontalAlignment="Left" />
+                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                        <Button x:Name="LilyStartButton" Content="Start springen"
+                                Click="LilyStart_Click"
+                                Height="72" Padding="28,0" Margin="0,0,14,0"
+                                FontSize="25" FontWeight="SemiBold"
+                                Background="{StaticResource FroguAccentBrush}"
+                                Foreground="#07271D" />
+                        <Button x:Name="LilyJumpButton" Content="Spring!"
+                                Click="LilyJump_Click"
+                                Height="72" Padding="36,0"
+                                FontSize="25" FontWeight="SemiBold"
+                                Background="{StaticResource FroguPanelBrush}"
+                                Foreground="{StaticResource FroguTextBrush}" />
+                    </StackPanel>
+                    <TextBlock x:Name="LilyScoreText" Margin="0,10,0,26" FontSize="22"
+                               Foreground="{StaticResource FroguMutedBrush}" Text="Score: 0   Record: nog geen" />
+
+                    <TextBlock Text="3. Geheugenspel" FontSize="30" FontWeight="Bold"
+                               Foreground="{StaticResource FroguTextBrush}" />
+                    <TextBlock x:Name="MemoryStatusText" Margin="0,8,0,12" FontSize="24" TextWrapping="Wrap"
+                               Foreground="{StaticResource FroguTextBrush}"
+                               Text="Onthoud de volgorde van de gekleurde bladen en herhaal hem." />
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="MemBtn0" Content="Groen" Click="MemBtn0_Click"
+                                Width="170" Height="92" Margin="0,0,14,0" FontSize="25" FontWeight="SemiBold"
+                                Background="#1E7A46" Foreground="#FFFFFF" />
+                        <Button x:Name="MemBtn1" Content="Geel" Click="MemBtn1_Click"
+                                Width="170" Height="92" Margin="0,0,14,0" FontSize="25" FontWeight="SemiBold"
+                                Background="#B8860B" Foreground="#FFFFFF" />
+                        <Button x:Name="MemBtn2" Content="Blauw" Click="MemBtn2_Click"
+                                Width="170" Height="92" Margin="0,0,14,0" FontSize="25" FontWeight="SemiBold"
+                                Background="#1D5FA8" Foreground="#FFFFFF" />
+                        <Button x:Name="MemBtn3" Content="Roze" Click="MemBtn3_Click"
+                                Width="170" Height="92" FontSize="25" FontWeight="SemiBold"
+                                Background="#A83A6B" Foreground="#FFFFFF" />
+                    </StackPanel>
+                    <Button x:Name="MemoryStartButton" Content="Start geheugenspel"
+                            Click="MemoryStart_Click"
+                            Height="72" Padding="28,0" Margin="0,16,0,0" HorizontalAlignment="Left"
+                            FontSize="25" FontWeight="SemiBold"
+                            Background="{StaticResource FroguAccentBrush}"
+                            Foreground="#07271D" />
+                    <TextBlock x:Name="MemoryBestText" Margin="0,10,0,10" FontSize="22"
+                               Foreground="{StaticResource FroguMutedBrush}" Text="Record: nog geen" />
+                </StackPanel>
+                </ScrollViewer>
+
+                <!-- Autovoetbal attractie -->
+                <StackPanel x:Name="FootballPanel" Visibility="Collapsed">
+                    <TextBlock Text="Autovoetbal"
+                               FontSize="40" FontWeight="Bold"
+                               Foreground="{StaticResource FroguAccentBrush}" />
+                    <TextBlock Margin="0,14,0,0" FontSize="26" TextWrapping="Wrap"
+                               Foreground="{StaticResource FroguTextBrush}"
+                               Text="De autovoetbal-attractie van het park: jij tegen de AI, scoren naar rechts, met boost, sprongen en mods." />
+                    <Border Margin="0,22,0,0" Padding="24" Background="{StaticResource FroguPanelBrush}">
+                        <StackPanel>
+                            <TextBlock FontSize="25" TextWrapping="Wrap"
+                                       Foreground="{StaticResource FroguTextBrush}"
+                                       Text="Zo start je hem: druk op de Xbox-knop, ga naar Dev Home en open Captain Frogu Autovoetbal in Games and apps." />
+                            <TextBlock Margin="0,12,0,0" FontSize="25" TextWrapping="Wrap"
+                                       Foreground="{StaticResource FroguTextBrush}"
+                                       Text="Eerlijk: het park kan autovoetbal niet zelf starten. De Xbox-sandbox blokkeert dat een app een andere app opent. Daarom is dit een attractiebord met de route, geen startknop." />
+                            <TextBlock Margin="0,12,0,0" FontSize="25" TextWrapping="Wrap"
+                                       Foreground="{StaticResource FroguTextBrush}"
+                                       Text="Tip: zet autovoetbal in Dev Home op type Game voor meer geheugen en GPU. Besturing: stick of D-pad, A springen, B of RB boost, Menu pauze." />
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
 
                 <!-- Installatie-hulp -->
@@ -373,14 +578,14 @@
                                Text="2. Open op je iPhone, op je eigen thuis-wifi, het Device Portal-adres dat je Xbox toont. Controleer dat het IP-adres exact klopt voordat je een certificaatwaarschuwing wegklikt." />
                     <TextBlock Margin="0,12,0,0" FontSize="24" TextWrapping="Wrap"
                                Foreground="{StaticResource FroguTextBrush}"
-                               Text="3. Upload via 'My games and apps' het .appx-pakket plus alle bestanden uit de Dependencies-map. Wacht tot de Xbox bevestigt dat het pakket is geregistreerd." />
+                               Text="3. Upload via 'My games and apps' eerst het hoofdpackage (.msix of .appx) plus alle x64 bestanden uit de Dependencies-map. Het certificaat CaptainFrogu.cer alleen als de Xbox daarom vraagt. Wacht tot de Xbox bevestigt dat het pakket is geregistreerd." />
                     <TextBlock Margin="0,12,0,0" FontSize="24" TextWrapping="Wrap"
                                Foreground="{StaticResource FroguTextBrush}"
                                Text="4. Zet het app-type in Dev Home op 'Game' als een spel meer geheugen nodig heeft." />
                     <Border Margin="0,20,0,0" Padding="22" Background="#123B2C">
                         <TextBlock FontSize="23" TextWrapping="Wrap"
                                    Foreground="{StaticResource FroguTextBrush}"
-                                   Text="Let op: in Dev Mode werken geen retail games en geen mods of hacks in retail games. Schakel je terug naar Retail Mode, haal dan het vinkje weg dat dev-apps verwijdert, anders ben je ze kwijt." />
+                                   Text="Versie: Captain Frogu Xbox Wereld 2.0 (update over de hub, instellingen blijven bewaard). Let op: in Dev Mode werken geen retail games en geen mods of hacks in retail games. Schakel je terug naar Retail Mode, haal dan het vinkje weg dat dev-apps verwijdert, anders ben je ze kwijt." />
                     </Border>
                 </StackPanel>
 
