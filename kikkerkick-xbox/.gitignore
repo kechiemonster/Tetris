@@ -1,0 +1,25 @@
+# Build-uitvoer
+bin/
+obj/
+AppPackages/
+artifact/
+TestResults/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Pakketten en certificaten: nooit committen
+*.appx
+*.appxbundle
+*.appxupload
+*.appxsym
+*.pfx
+*.cer
+packages/
+project.lock.json
+
+# Besturingssysteem
+.DS_Store
+Thumbs.db
