@@ -22,18 +22,32 @@ jobs:
           $needed = @(
             "Web/index.html",
             "Web/kikkersim.js",
-            "Web/kikkersim.wasm",
-            "Web/assets/index-CW161qTY.css",
-            "Web/assets/index-BopLCYq_.js",
-            "licenses/RocketSim-MIT.txt",
-            "licenses/Bullet-zlib.txt",
-            "licenses/threejs-MIT.txt"
+            "Web/kikkersim.wasm"
           )
           foreach ($file in $needed) {
             if (-not (Test-Path $file)) {
               Write-Error "Voorbouwd bestand ontbreekt: $file"
               exit 1
             }
+          }
+          $webFiles = @(Get-ChildItem Web -Recurse -File)
+          if ($webFiles.Count -lt 3) {
+            Write-Error "Web/ bevat te weinig bestanden"
+            exit 1
+          }
+          $assets = @(Get-ChildItem Web/assets -File -ErrorAction SilentlyContinue)
+          if (-not ($assets | Where-Object { $_.Extension -eq '.js' })) {
+            Write-Error "Geen JS-asset in Web/assets"
+            exit 1
+          }
+          if (-not ($assets | Where-Object { $_.Extension -eq '.css' })) {
+            Write-Error "Geen CSS-asset in Web/assets"
+            exit 1
+          }
+          $licences = @(Get-ChildItem licenses -Filter *.txt -File -ErrorAction SilentlyContinue)
+          if ($licences.Count -lt 3) {
+            Write-Error "Licentiebestanden ontbreken"
+            exit 1
           }
       - name: Logos maken
         run: python tools/generate_assets.py
@@ -57,13 +71,20 @@ jobs:
           $pkgs = Get-ChildItem -Recurse -Directory -Filter AppPackages | Select-Object -First 1
           if (-not $pkgs) { Write-Error "Geen AppPackages gevonden"; exit 1 }
           Get-ChildItem $pkgs.FullName -Recurse -File | Where-Object { ($_.Extension -eq '.appx' -or $_.Extension -eq '.msix') -and $_.FullName -notmatch '[\\/]Dependencies[\\/]' } | ForEach-Object { Copy-Item $_.FullName artifact -Force }
-          $deps = Get-ChildItem $pkgs.FullName -Recurse -Directory -Filter Dependencies | Select-Object -First 1
-          if ($deps) { Copy-Item $deps.FullName artifact\Dependencies -Recurse -Force }
           # Recente Windows SDK's schrijven een .msix. Device Portal op de
-          # iPhone verwacht een .appx; het pakketformaat is hetzelfde.
+          # iPhone verwacht een .appx; bewaar alleen het .appx-bestand.
           Get-ChildItem artifact -Filter *.msix | ForEach-Object {
             $appxName = [System.IO.Path]::ChangeExtension($_.Name, ".appx")
-            Copy-Item $_.FullName (Join-Path artifact $appxName) -Force
+            $appxPath = Join-Path artifact $appxName
+            if (-not (Test-Path $appxPath)) {
+              Copy-Item $_.FullName $appxPath -Force
+            }
+            Remove-Item $_.FullName -Force
+          }
+          $x64Deps = Get-ChildItem $pkgs.FullName -Recurse -Directory | Where-Object { $_.Name -eq 'x64' -and $_.Parent.Name -eq 'Dependencies' } | Select-Object -First 1
+          if ($x64Deps) {
+            New-Item -ItemType Directory -Force artifact\Dependencies\x64 | Out-Null
+            Copy-Item (Join-Path $x64Deps.FullName '*') artifact\Dependencies\x64 -Force
           }
           Get-ChildItem artifact -Recurse -File | ForEach-Object { Write-Host $_.FullName }
           $appx = Get-ChildItem artifact -Filter *.appx | Select-Object -First 1
@@ -72,20 +93,16 @@ jobs:
           $zip = [System.IO.Compression.ZipFile]::OpenRead($appx.FullName)
           $entries = @($zip.Entries | ForEach-Object { $_.FullName.Replace('\','/') })
           $zip.Dispose()
-          $neededInPackage = @(
-            "Web/index.html",
-            "Web/kikkersim.js",
-            "Web/kikkersim.wasm",
-            "Web/assets/index-CW161qTY.css",
-            "Web/assets/index-BopLCYq_.js"
-          )
-          foreach ($file in $neededInPackage) {
+          $webFiles = @(Get-ChildItem Web -Recurse -File)
+          foreach ($file in $webFiles) {
+            $rel = $file.FullName.Substring((Resolve-Path Web).Path.Length).TrimStart('\','/') -replace '\\','/'
+            $needle = "Web/$rel"
             $found = $false
             foreach ($entry in $entries) {
-              if ($entry -like "*$file") { $found = $true; break }
+              if ($entry -like "*$needle") { $found = $true; break }
             }
             if (-not $found) {
-              Write-Error "$file zit niet in het appx-pakket"
+              Write-Error "$needle zit niet in het appx-pakket"
               $entries | ForEach-Object { Write-Host $_ }
               exit 1
             }
