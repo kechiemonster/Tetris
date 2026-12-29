@@ -56,7 +56,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $pkgs = Get-ChildItem -Recurse -Directory -Filter AppPackages | Select-Object -First 1
           if (-not $pkgs) { Write-Error "Geen AppPackages gevonden"; exit 1 }
-          Get-ChildItem $pkgs.FullName -Recurse -File | Where-Object { ($_.Extension -eq '.appx' -or $_.Extension -eq '.msix') -and $_.FullName -notmatch '\\Dependencies\\' } | ForEach-Object { Copy-Item $_.FullName artifact -Force }
+          Get-ChildItem $pkgs.FullName -Recurse -File | Where-Object { ($_.Extension -eq '.appx' -or $_.Extension -eq '.msix') -and $_.FullName -notmatch '[\\/]Dependencies[\\/]' } | ForEach-Object { Copy-Item $_.FullName artifact -Force }
           $deps = Get-ChildItem $pkgs.FullName -Recurse -Directory -Filter Dependencies | Select-Object -First 1
           if ($deps) { Copy-Item $deps.FullName artifact\Dependencies -Recurse -Force }
           # Recente Windows SDK's schrijven een .msix. Device Portal op de
@@ -70,7 +70,7 @@ jobs:
           if (-not $appx) { Write-Error "Hoofdpackage ontbreekt in artifact"; exit 1 }
           Add-Type -AssemblyName System.IO.Compression.FileSystem
           $zip = [System.IO.Compression.ZipFile]::OpenRead($appx.FullName)
-          $entries = @($zip.Entries | ForEach-Object { $_.FullName -replace '\\','/' })
+          $entries = @($zip.Entries | ForEach-Object { $_.FullName.Replace('\','/') })
           $zip.Dispose()
           $neededInPackage = @(
             "Web/index.html",

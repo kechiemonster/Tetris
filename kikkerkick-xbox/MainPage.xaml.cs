@@ -20,6 +20,9 @@ namespace Kikkerkick
         private readonly DispatcherTimer _timer;
         private bool _ready;
         private bool _sendingPad;
+        private bool _webStarted;
+        private bool _backHooked;
+        private bool _navHooked;
 
         public MainPage()
         {
@@ -29,7 +32,7 @@ namespace Kikkerkick
             _timer.Tick += Timer_Tick;
             this.Loaded += MainPage_Loaded;
             this.Unloaded += MainPage_Unloaded;
-            SystemNavigationManager.GetForCurrentView().BackRequested += OnBackRequested;
+            HookBackRequested();
         }
 
         private static void ConfigureWebViewEnvironment()
@@ -56,14 +59,37 @@ namespace Kikkerkick
             e.Handled = true;
         }
 
+        private void HookBackRequested()
+        {
+            if (_backHooked) return;
+            SystemNavigationManager.GetForCurrentView().BackRequested += OnBackRequested;
+            _backHooked = true;
+        }
+
         private void MainPage_Unloaded(object sender, RoutedEventArgs e)
         {
             _timer.Stop();
-            SystemNavigationManager.GetForCurrentView().BackRequested -= OnBackRequested;
+            if (_backHooked)
+            {
+                SystemNavigationManager.GetForCurrentView().BackRequested -= OnBackRequested;
+                _backHooked = false;
+            }
+            if (_navHooked)
+            {
+                GameView.NavigationCompleted -= GameView_NavigationCompleted;
+                _navHooked = false;
+            }
         }
 
         private async void MainPage_Loaded(object sender, RoutedEventArgs e)
         {
+            HookBackRequested();
+            if (_webStarted)
+            {
+                _timer.Start();
+                return;
+            }
+
             try
             {
                 await GameView.EnsureCoreWebView2Async();
@@ -92,9 +118,14 @@ namespace Kikkerkick
                 await GameView.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(
                     AudioResumeScript);
 
-                GameView.NavigationCompleted += GameView_NavigationCompleted;
+                if (!_navHooked)
+                {
+                    GameView.NavigationCompleted += GameView_NavigationCompleted;
+                    _navHooked = true;
+                }
                 GameView.CoreWebView2.Navigate("https://" + VirtualHost + "/index.html");
                 GameView.Focus(FocusState.Programmatic);
+                _webStarted = true;
                 _timer.Start();
             }
             catch (Exception ex)
@@ -142,9 +173,9 @@ namespace Kikkerkick
         {
             if (!_ready || _sendingPad || GameView.CoreWebView2 == null) return;
             _sendingPad = true;
-            string json = ReadPadJson();
             try
             {
+                string json = ReadPadJson();
                 await GameView.ExecuteScriptAsync(
                     "window.kikkerPad = " + json + ";" +
                     "window.__kkResumeAudio && window.__kkResumeAudio();");
@@ -161,8 +192,20 @@ namespace Kikkerkick
 
         private static string ReadPadJson()
         {
-            if (Gamepad.Gamepads.Count == 0) return "null";
-            GamepadReading r = Gamepad.Gamepads[0].GetCurrentReading();
+            try
+            {
+                if (Gamepad.Gamepads.Count == 0) return "null";
+                GamepadReading r = Gamepad.Gamepads[0].GetCurrentReading();
+                return FormatPadJson(r);
+            }
+            catch
+            {
+                return "null";
+            }
+        }
+
+        private static string FormatPadJson(GamepadReading r)
+        {
             var sb = new StringBuilder();
             sb.Append("{\"id\":\"Xbox Controller\",\"index\":0,\"connected\":true,\"mapping\":\"standard\",\"axes\":[");
             sb.Append(F(r.LeftThumbstickX)).Append(',');
