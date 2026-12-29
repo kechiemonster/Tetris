@@ -18,4 +18,4 @@ De volledige teksten staan in `licenses/`:
 
 - RocketSim van ZealanL, MIT
 - Bullet Physics, zlib
-- three.js, MIT
+- three.js, MIT (`licenses/threejs-MIT.txt`)

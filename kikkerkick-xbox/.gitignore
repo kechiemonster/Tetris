@@ -12,7 +12,9 @@ TestResults/
 
 # Pakketten en certificaten: nooit committen
 *.appx
+*.msix
 *.appxbundle
+*.msixbundle
 *.appxupload
 *.appxsym
 *.pfx

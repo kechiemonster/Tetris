@@ -88,7 +88,7 @@
     <Content Include="Web\assets\index-BopLCYq_.js" />
     <Content Include="licenses\RocketSim-MIT.txt" />
     <Content Include="licenses\Bullet-zlib.txt" />
-    <Content Include="licenses\three.js-MIT.txt" />
+    <Content Include="licenses\threejs-MIT.txt" />
   </ItemGroup>
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml">

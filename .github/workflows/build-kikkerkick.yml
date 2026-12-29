@@ -27,7 +27,7 @@ jobs:
             "Web/assets/index-BopLCYq_.js",
             "licenses/RocketSim-MIT.txt",
             "licenses/Bullet-zlib.txt",
-            "licenses/three.js-MIT.txt"
+            "licenses/threejs-MIT.txt"
           )
           foreach ($file in $needed) {
             if (-not (Test-Path $file)) {
@@ -56,9 +56,15 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $pkgs = Get-ChildItem -Recurse -Directory -Filter AppPackages | Select-Object -First 1
           if (-not $pkgs) { Write-Error "Geen AppPackages gevonden"; exit 1 }
-          Get-ChildItem $pkgs.FullName -Recurse -Filter *.appx | Where-Object { $_.FullName -notmatch '\\Dependencies\\' } | ForEach-Object { Copy-Item $_.FullName artifact -Force }
+          Get-ChildItem $pkgs.FullName -Recurse -File | Where-Object { ($_.Extension -eq '.appx' -or $_.Extension -eq '.msix') -and $_.FullName -notmatch '\\Dependencies\\' } | ForEach-Object { Copy-Item $_.FullName artifact -Force }
           $deps = Get-ChildItem $pkgs.FullName -Recurse -Directory -Filter Dependencies | Select-Object -First 1
           if ($deps) { Copy-Item $deps.FullName artifact\Dependencies -Recurse -Force }
+          # Recente Windows SDK's schrijven een .msix. Device Portal op de
+          # iPhone verwacht een .appx; het pakketformaat is hetzelfde.
+          Get-ChildItem artifact -Filter *.msix | ForEach-Object {
+            $appxName = [System.IO.Path]::ChangeExtension($_.Name, ".appx")
+            Copy-Item $_.FullName (Join-Path artifact $appxName) -Force
+          }
           Get-ChildItem artifact -Recurse -File | ForEach-Object { Write-Host $_.FullName }
           $appx = Get-ChildItem artifact -Filter *.appx | Select-Object -First 1
           if (-not $appx) { Write-Error "Hoofdpackage ontbreekt in artifact"; exit 1 }
