@@ -4,11 +4,14 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Background="#041A12"
     RequestedTheme="Dark"
+    UseSystemFocusVisuals="True"
+    XYFocusKeyboardNavigation="Enabled"
     KeyDown="Page_KeyDown"
     KeyUp="Page_KeyUp">
 
-    <Grid x:Name="RootGrid" Margin="48,28,48,28"
-          XYFocusKeyboardNavigation="Enabled">
+    <!-- Achtergrond vult het tv-scherm. Score, tekst en menu's blijven
+         in de TV-veilige zone: 48px links/rechts, 27px boven/onder. -->
+    <Grid x:Name="RootGrid" XYFocusKeyboardNavigation="Enabled">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -17,7 +20,7 @@
 
         <!-- Scorebord -->
         <StackPanel Grid.Row="0" Orientation="Horizontal"
-                    HorizontalAlignment="Center" Margin="0,0,0,10">
+                    HorizontalAlignment="Center" Margin="48,27,48,10">
             <TextBlock x:Name="ScoreText" Text="JIJ 0 - 0 AI"
                        FontSize="46" FontWeight="Bold"
                        Foreground="{StaticResource FroguTextBrush}" />
@@ -27,7 +30,7 @@
         </StackPanel>
 
         <!-- Arena: vaste logische maat 1600x900, Viewbox schaalt naar de tv -->
-        <Viewbox Grid.Row="1" Stretch="Uniform">
+        <Viewbox Grid.Row="1" Stretch="Uniform" Margin="48,0,48,0">
             <Canvas x:Name="GameCanvas" Width="1600" Height="900" Background="#0B3D2E">
                 <!-- Middenlijn en cirkel -->
                 <Ellipse x:Name="AccentCircle" Canvas.Left="700" Canvas.Top="350"
@@ -143,7 +146,7 @@
         </Viewbox>
 
         <!-- Boostmeter en hint -->
-        <Grid Grid.Row="2" Margin="0,12,0,0">
+        <Grid Grid.Row="2" Margin="48,12,48,27">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
@@ -173,7 +176,11 @@
                    IsHitTestVisible="False" />
 
         <!-- Mods-menu -->
-        <Border x:Name="MenuPanel" Grid.RowSpan="3" Background="#E607271D">
+        <Border x:Name="MenuPanel" Grid.RowSpan="3" Background="#E607271D"
+                Padding="48,27,48,27">
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          IsTabStop="False">
             <StackPanel Width="780" HorizontalAlignment="Center"
                         VerticalAlignment="Center">
                 <TextBlock Text="Captain Frogu Autovoetbal"
@@ -221,11 +228,12 @@
                            Foreground="{StaticResource FroguMutedBrush}"
                            Text="Mods wisselen met A. Boost-pads op de vloer vullen je boost bij." />
             </StackPanel>
+            </ScrollViewer>
         </Border>
 
         <!-- Pauze -->
         <Border x:Name="PausePanel" Grid.RowSpan="3" Background="#E607271D"
-                Visibility="Collapsed">
+                Visibility="Collapsed" Padding="48,27,48,27">
             <StackPanel Width="560" HorizontalAlignment="Center"
                         VerticalAlignment="Center">
                 <TextBlock x:Name="PauseTitleText" Text="Pauze"
@@ -255,7 +263,7 @@
 
         <!-- Eindscherm -->
         <Border x:Name="EndPanel" Grid.RowSpan="3" Background="#E607271D"
-                Visibility="Collapsed">
+                Visibility="Collapsed" Padding="48,27,48,27">
             <StackPanel Width="640" HorizontalAlignment="Center"
                         VerticalAlignment="Center">
                 <TextBlock x:Name="EndTitleText" Text="Einde wedstrijd"

@@ -110,6 +110,10 @@ retail games en geen mods of hacks in retail games.
 - Logo's (kikker + bal) zijn zelfgemaakt, geen copyrighted beeld. De
   PNG's staan niet in de GitHub-repo: `tools/generate_assets.py` genereert
   ze in de cloudbuild, vóór MSBuild draait.
+- Xbox-muismodus staat uit (`RequiresPointerMode = WhenRequested`), zodat
+  de controller menu's met XY-focus bedient. De app tekent tot de
+  schermrand (`UseCoreWindow`); score, tekst en menu's blijven in de
+  TV-veilige zone (48 px links/rechts, 27 px boven/onder).
 
 ## Buildstand
 

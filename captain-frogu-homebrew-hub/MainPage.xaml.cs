@@ -8,6 +8,7 @@ using Windows.UI.Core;
 using Windows.UI.Xaml.Media;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Controls;
+using Windows.UI.Xaml.Input;
 using Windows.UI.Xaml.Shapes;
 
 namespace CaptainFroguHomebrewHub
@@ -169,6 +170,32 @@ namespace CaptainFroguHomebrewHub
             QuestPanel.Visibility = Visibility.Collapsed;
             HelpPanel.Visibility = Visibility.Collapsed;
             panel.Visibility = Visibility.Visible;
+            EnsureVisibleFocus();
+        }
+
+        private void EnsureVisibleFocus()
+        {
+            var focused = FocusManager.GetFocusedElement() as Control;
+            if (focused != null && focused.Visibility == Visibility.Visible &&
+                IsDescendantVisible(focused))
+            {
+                return;
+            }
+            NavHomeButton.Focus(FocusState.Programmatic);
+        }
+
+        private static bool IsDescendantVisible(DependencyObject node)
+        {
+            while (node != null)
+            {
+                var element = node as UIElement;
+                if (element != null && element.Visibility != Visibility.Visible)
+                {
+                    return false;
+                }
+                node = Windows.UI.Xaml.Media.VisualTreeHelper.GetParent(node);
+            }
+            return true;
         }
 
         private void NavHome_Click(object sender, RoutedEventArgs e)
@@ -190,6 +217,7 @@ namespace CaptainFroguHomebrewHub
         private void NavFootball_Click(object sender, RoutedEventArgs e)
         {
             ShowPanel(FootballPanel);
+            FootballPanel.Focus(FocusState.Programmatic);
         }
 
         private void NavLibrary_Click(object sender, RoutedEventArgs e)
@@ -201,6 +229,7 @@ namespace CaptainFroguHomebrewHub
         {
             ShowPanel(ControllerPanel);
             UpdateController();
+            ControllerPanel.Focus(FocusState.Programmatic);
         }
 
         private void NavQuest_Click(object sender, RoutedEventArgs e)
@@ -212,6 +241,7 @@ namespace CaptainFroguHomebrewHub
         private void NavHelp_Click(object sender, RoutedEventArgs e)
         {
             ShowPanel(HelpPanel);
+            HelpPanel.Focus(FocusState.Programmatic);
         }
 
         // ---------- Bibliotheek ----------
@@ -498,6 +528,7 @@ namespace CaptainFroguHomebrewHub
                     Background = Brush(14, 74, 55),
                     Foreground = Brush(242, 255, 245)
                 };
+                itemButton.UseSystemFocusVisuals = true;
                 itemButton.Click += (sender, args) =>
                 {
                     LibraryDetailText.Text = DetailTextForEntry(captured);
@@ -515,6 +546,7 @@ namespace CaptainFroguHomebrewHub
                     Background = Brush(18, 59, 44),
                     Foreground = Brush(242, 255, 245)
                 };
+                favButton.UseSystemFocusVisuals = true;
                 favButton.Click += (sender, args) =>
                 {
                     bool next = !GetSettingBool(favKey);
@@ -533,6 +565,7 @@ namespace CaptainFroguHomebrewHub
                     Background = Brush(90, 35, 35),
                     Foreground = Brush(242, 255, 245)
                 };
+                deleteButton.UseSystemFocusVisuals = true;
                 deleteButton.Click += (sender, args) =>
                 {
                     _userEntries.Remove(captured);
@@ -836,12 +869,6 @@ namespace CaptainFroguHomebrewHub
             DownloadsList.Children.Clear();
             foreach (DownloadItem item in DownloadCatalog)
             {
-                var card = new Border
-                {
-                    Margin = new Thickness(0, 0, 0, 16),
-                    Padding = new Thickness(22),
-                    Background = Brush(14, 74, 55)
-                };
                 var stack = new StackPanel();
                 stack.Children.Add(new TextBlock
                 {
@@ -875,7 +902,18 @@ namespace CaptainFroguHomebrewHub
                     TextWrapping = TextWrapping.Wrap,
                     Foreground = Brush(191, 232, 210)
                 });
-                card.Child = stack;
+                // Focusbare kaart: zonder muismodus kan de D-pad alleen
+                // scrollen als elk item zelf focus kan krijgen.
+                var card = new Button
+                {
+                    Margin = new Thickness(0, 0, 0, 16),
+                    Padding = new Thickness(22),
+                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    HorizontalContentAlignment = HorizontalAlignment.Stretch,
+                    Background = Brush(14, 74, 55),
+                    Foreground = Brush(242, 255, 245),
+                    Content = stack
+                };
                 DownloadsList.Children.Add(card);
             }
         }
