@@ -4,6 +4,9 @@ on:
   push:
     branches: [captain-frogu-xbox]
     paths: ['captain-frogu-*/**', '.github/workflows/build-captain-frogu.yml']
+  pull_request:
+    branches: [captain-frogu-xbox]
+    paths: ['captain-frogu-*/**', '.github/workflows/build-captain-frogu.yml']
 jobs:
   build:
     runs-on: windows-2022

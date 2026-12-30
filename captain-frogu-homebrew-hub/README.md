@@ -94,5 +94,9 @@ verwijdert, anders ben je je homebrew kwijt.
 - Eén pagina met panelen (`MainPage.xaml`), controller-focus via XYFocus,
   gamepad-polling via `Windows.Gaming.Input`, favorieten en quest-status
   in `LocalSettings`.
+- Xbox-muismodus staat uit (`RequiresPointerMode = WhenRequested`), zodat
+  de controller menu's met XY-focus bedient. De app tekent tot de
+  schermrand (`UseCoreWindow`); tekst en menu's blijven in de TV-veilige
+  zone (48 px links/rechts, 27 px boven/onder).
 - `preview.html` is alleen een statische telefoon-preview van het ontwerp,
   **niet** de Xbox-app zelf.

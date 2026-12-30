@@ -9,5 +9,22 @@
         <SolidColorBrush x:Key="FroguAccentBrush" Color="#7BD88F" />
         <SolidColorBrush x:Key="FroguTextBrush" Color="#F2FFF5" />
         <SolidColorBrush x:Key="FroguMutedBrush" Color="#BFE8D2" />
+        <SolidColorBrush x:Key="FroguFocusPrimaryBrush" Color="#F2FFF5" />
+        <SolidColorBrush x:Key="FroguFocusSecondaryBrush" Color="#07271D" />
+        <Style TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+            <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource FroguFocusPrimaryBrush}" />
+            <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource FroguFocusSecondaryBrush}" />
+            <Setter Property="FocusVisualPrimaryThickness" Value="4" />
+            <Setter Property="FocusVisualSecondaryThickness" Value="2" />
+            <Setter Property="FocusVisualMargin" Value="-4" />
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource DefaultTextBoxStyle}">
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+            <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource FroguFocusPrimaryBrush}" />
+            <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource FroguFocusSecondaryBrush}" />
+            <Setter Property="FocusVisualPrimaryThickness" Value="4" />
+            <Setter Property="FocusVisualSecondaryThickness" Value="2" />
+        </Style>
     </Application.Resources>
 </Application>

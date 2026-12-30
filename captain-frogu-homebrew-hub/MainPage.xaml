@@ -3,10 +3,13 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     Background="{StaticResource FroguBackgroundBrush}"
-    RequestedTheme="Dark">
+    RequestedTheme="Dark"
+    UseSystemFocusVisuals="True"
+    XYFocusKeyboardNavigation="Enabled">
 
-    <!-- Veilige tv-marges: inhoud blijft ruim binnen de rand van het scherm. -->
-    <Grid Margin="64,44,64,44" XYFocusKeyboardNavigation="Enabled">
+    <!-- Achtergrond vult het tv-scherm. Tekst en menu's blijven in de
+         TV-veilige zone: 48px links/rechts, 27px boven/onder. -->
+    <Grid Margin="48,27,48,27" XYFocusKeyboardNavigation="Enabled">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -30,7 +33,11 @@
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
-            <StackPanel Grid.Column="0" Margin="0,0,36,0">
+            <ScrollViewer Grid.Column="0" Margin="0,0,36,0"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          IsTabStop="False">
+            <StackPanel>
                 <Button x:Name="NavHomeButton" Content="Parkpoort"
                         Click="NavHome_Click"
                         Height="62" Margin="0,0,0,12" Padding="24,0"
@@ -88,11 +95,16 @@
                         Background="{StaticResource FroguPanelBrush}"
                         Foreground="{StaticResource FroguTextBrush}" />
             </StackPanel>
+            </ScrollViewer>
 
             <Grid Grid.Column="1">
 
                 <!-- Parkpoort -->
-                <StackPanel x:Name="HomePanel">
+                <ScrollViewer x:Name="HomePanel"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsTabStop="False">
+                <StackPanel>
                     <TextBlock Text="Welkom in het park, Jasper!"
                                FontSize="40" FontWeight="Bold"
                                Foreground="{StaticResource FroguAccentBrush}" />
@@ -159,11 +171,13 @@
                                    Text="Eerlijk gezegd: dit park kan andere Dev Mode-apps of ROMs niet zelf starten en kan de Xbox-opslag niet scannen. Dat blokkeert de Xbox-sandbox. Spellen open je via Dev Home; het park is je overzicht, catalogus en speelplek ernaast." />
                     </Border>
                 </StackPanel>
+                </ScrollViewer>
 
                 <!-- Bibliotheek -->
                 <ScrollViewer x:Name="LibraryPanel" Visibility="Collapsed"
                               VerticalScrollBarVisibility="Auto"
-                              HorizontalScrollBarVisibility="Disabled">
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsTabStop="False">
                 <StackPanel Margin="0,0,18,0">
                     <TextBlock Text="Mijn bibliotheek"
                                FontSize="40" FontWeight="Bold"
@@ -294,7 +308,11 @@
                 </ScrollViewer>
 
                 <!-- Homebrew toevoegen -->
-                <StackPanel x:Name="AddPanel" Visibility="Collapsed">
+                <ScrollViewer x:Name="AddPanel" Visibility="Collapsed"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsTabStop="False">
+                <StackPanel>
                     <TextBlock Text="Homebrew toevoegen"
                                FontSize="40" FontWeight="Bold"
                                Foreground="{StaticResource FroguAccentBrush}" />
@@ -306,6 +324,7 @@
                                Foreground="{StaticResource FroguTextBrush}" />
                     <TextBox x:Name="TitleTextBox" Margin="0,8,0,20"
                              FontSize="26" MaxLength="60"
+                             IsFocusEngagementEnabled="True"
                              PlaceholderText="Bijv. Mijn kikker-GBA-spel" />
 
                     <TextBlock Text="Type" FontSize="24" FontWeight="SemiBold"
@@ -321,6 +340,7 @@
                                Foreground="{StaticResource FroguTextBrush}" />
                     <TextBox x:Name="NoteTextBox" Margin="0,8,0,20"
                              FontSize="26" MaxLength="120"
+                             IsFocusEngagementEnabled="True"
                              PlaceholderText="Bijv. level 3 gehaald, save in emulator" />
 
                     <StackPanel Orientation="Horizontal">
@@ -341,9 +361,15 @@
                                FontSize="24" TextWrapping="Wrap"
                                Foreground="#F4C542" Text="" />
                 </StackPanel>
+                </ScrollViewer>
 
                 <!-- Controller tester -->
-                <StackPanel x:Name="ControllerPanel" Visibility="Collapsed">
+                <ScrollViewer x:Name="ControllerPanel" Visibility="Collapsed"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsTabStop="True"
+                              IsFocusEngagementEnabled="True">
+                <StackPanel>
                     <TextBlock Text="Controller tester"
                                FontSize="40" FontWeight="Bold"
                                Foreground="{StaticResource FroguAccentBrush}" />
@@ -399,9 +425,14 @@
                                Foreground="{StaticResource FroguMutedBrush}"
                                Text="Beweegt een stick vanzelf terwijl je hem niet aanraakt, dan drift hij. Kleine bewegingen rond het midden negeert de tester (deadzone)." />
                 </StackPanel>
+                </ScrollViewer>
 
                 <!-- Daily quest -->
-                <StackPanel x:Name="QuestPanel" Visibility="Collapsed">
+                <ScrollViewer x:Name="QuestPanel" Visibility="Collapsed"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsTabStop="False">
+                <StackPanel>
                     <TextBlock Text="Daily quest"
                                FontSize="40" FontWeight="Bold"
                                Foreground="{StaticResource FroguAccentBrush}" />
@@ -444,11 +475,13 @@
                                Foreground="{StaticResource FroguAccentBrush}"
                                Text="" />
                 </StackPanel>
+                </ScrollViewer>
 
                 <!-- Download-bibliotheek -->
                 <ScrollViewer x:Name="DownloadsPanel" Visibility="Collapsed"
                               VerticalScrollBarVisibility="Auto"
-                              HorizontalScrollBarVisibility="Disabled">
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsTabStop="False">
                 <StackPanel Margin="0,0,18,0">
                     <TextBlock Text="Download-bibliotheek"
                                FontSize="40" FontWeight="Bold"
@@ -465,7 +498,8 @@
                 <!-- Minigames -->
                 <ScrollViewer x:Name="GamesPanel" Visibility="Collapsed"
                               VerticalScrollBarVisibility="Auto"
-                              HorizontalScrollBarVisibility="Disabled">
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsTabStop="False">
                 <StackPanel Margin="0,0,18,0">
                     <TextBlock Text="Minigames"
                                FontSize="40" FontWeight="Bold"
@@ -543,7 +577,12 @@
                 </ScrollViewer>
 
                 <!-- Autovoetbal attractie -->
-                <StackPanel x:Name="FootballPanel" Visibility="Collapsed">
+                <ScrollViewer x:Name="FootballPanel" Visibility="Collapsed"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsTabStop="True"
+                              IsFocusEngagementEnabled="True">
+                <StackPanel>
                     <TextBlock Text="Autovoetbal"
                                FontSize="40" FontWeight="Bold"
                                Foreground="{StaticResource FroguAccentBrush}" />
@@ -564,9 +603,15 @@
                         </StackPanel>
                     </Border>
                 </StackPanel>
+                </ScrollViewer>
 
                 <!-- Installatie-hulp -->
-                <StackPanel x:Name="HelpPanel" Visibility="Collapsed">
+                <ScrollViewer x:Name="HelpPanel" Visibility="Collapsed"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsTabStop="True"
+                              IsFocusEngagementEnabled="True">
+                <StackPanel>
                     <TextBlock Text="Installatie-hulp"
                                FontSize="40" FontWeight="Bold"
                                Foreground="{StaticResource FroguAccentBrush}" />
@@ -588,6 +633,7 @@
                                    Text="Versie: Captain Frogu Xbox Wereld 2.0 (update over de hub, instellingen blijven bewaard). Let op: in Dev Mode werken geen retail games en geen mods of hacks in retail games. Schakel je terug naar Retail Mode, haal dan het vinkje weg dat dev-apps verwijdert, anders ben je ze kwijt." />
                     </Border>
                 </StackPanel>
+                </ScrollViewer>
 
             </Grid>
         </Grid>
