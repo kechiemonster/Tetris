@@ -1,0 +1,23 @@
+<Page
+  x:Class="Kikkerkick.MainPage"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:controls="using:Microsoft.UI.Xaml.Controls"
+  Background="#0C2422"
+  RequestedTheme="Dark">
+  <Grid>
+    <controls:WebView2
+      x:Name="GameView"
+      HorizontalAlignment="Stretch"
+      VerticalAlignment="Stretch" />
+    <TextBlock
+      x:Name="StatusText"
+      Text="Kikkerkick start… dit kan even duren."
+      Foreground="#E7C56A"
+      FontSize="28"
+      Margin="48,27,48,27"
+      HorizontalAlignment="Left"
+      VerticalAlignment="Top"
+      TextWrapping="Wrap" />
+  </Grid>
+</Page>

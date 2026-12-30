@@ -1,0 +1,9 @@
+<!--
+  Runtime directives for .NET Native. This sideload build leaves .NET Native off,
+  matching the proven Xbox Dev Mode setup.
+-->
+<Directives xmlns="http://schemas.microsoft.com/netfx/2013/01/metadata">
+  <Application>
+    <Assembly Name="*Application*" Dynamic="Required All" />
+  </Application>
+</Directives>
